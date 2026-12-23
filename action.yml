@@ -1,0 +1,3 @@
+name: t
+description: t
+runs: {using: composite, steps: [{run: echo ACTION_OK, shell: bash}]}
