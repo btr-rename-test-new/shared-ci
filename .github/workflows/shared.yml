@@ -1,0 +1,9 @@
+on: {workflow_call: {}}
+jobs:
+  shared:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo SHARED_OK
+      - uses: actions/checkout@v4
+        with: {repository: btr-rename-test/shared-ci, path: ci, ref: v1}
+      - run: test -f ci/action.yml && echo NESTED_CHECKOUT_OK
